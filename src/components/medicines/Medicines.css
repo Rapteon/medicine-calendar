@@ -10,3 +10,7 @@
 .medicine__display {
   margin: 0 1em;
 }
+
+.medicine__display:hover {
+    background-color: lightgoldenrodyellow;
+}

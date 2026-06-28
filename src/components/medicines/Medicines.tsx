@@ -17,6 +17,9 @@ const Medicines = ({ title, onChange }) => {
     const span = event.target as HTMLSpanElement;
     const med = span.getAttribute("data-medicine");
     const newValue = window.prompt(`Replace "${med}" with new value:`);
+    if (!newValue) {
+      return;
+    }
     const newMeds = new Set(meds);
     newMeds.delete(med);
     newMeds.add(newValue);
@@ -30,7 +33,9 @@ const Medicines = ({ title, onChange }) => {
     const med = span.getAttribute("data-medicine");
     const shouldDelete = window.confirm(`Delete ${med}?`);
 
-    if (!shouldDelete) return;
+    if (!shouldDelete) {
+      return;
+    }
 
     const newMeds = new Set(meds);
     newMeds.delete(med);

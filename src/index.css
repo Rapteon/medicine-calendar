@@ -1,0 +1,11 @@
+@layer reset, base, components, theme, overrides;
+
+@import url("./normalize.css") layer(reset);
+
+@import url("./simple-grid.css") layer(base);
+
+@import url("./components/header/Header.css") layer(components);
+@import url("./components/calendar/Calendar.css") layer(components);
+@import url("./components/medicines/Medicines.css") layer(components);
+
+@import url("./print.css") layer(overrides);

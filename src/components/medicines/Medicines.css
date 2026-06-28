@@ -1,0 +1,12 @@
+.medicine-form {
+  width: 100%;
+}
+.medicines__list {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+.medicine__display {
+  margin: 0 1em;
+}

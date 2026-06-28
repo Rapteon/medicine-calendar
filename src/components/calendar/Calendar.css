@@ -1,0 +1,8 @@
+.cell-border {
+  border-right: 1px solid lightgray;
+  border-bottom: 1px solid lightgray;
+}
+
+.cell-border-bottom {
+  border-bottom: 1px solid lightgray;
+}

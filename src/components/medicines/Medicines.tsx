@@ -13,6 +13,30 @@ const Medicines = ({ title, onChange }) => {
     onChange([...newMeds.values()]);
   };
 
+  const handleChange = (event: Event) => {
+    const span = event.target as HTMLSpanElement;
+    const med = span.getAttribute("data-medicine");
+    const newValue = window.prompt(`Replace "${med}" with new value:`);
+    const newMeds = new Set(meds);
+    newMeds.delete(med);
+    newMeds.add(newValue);
+    setMeds(newMeds);
+    onChange([...newMeds.values()]);
+  };
+
+  const handleDelete = (event: Event) => {
+    event.preventDefault();
+    const span = event.target as HTMLSpanElement;
+    const med = span.getAttribute("data-medicine");
+    const shouldDelete = window.confirm(`Delete ${med}?`);
+
+    if (!shouldDelete) return;
+
+    const newMeds = new Set(meds);
+    newMeds.delete(med);
+    setMeds(newMeds);
+    onChange([...newMeds.values()]);
+  };
   return (
     <form className="medicine-form col" onSubmit={handleSubmit}>
       <p className="font-regular">{title}</p>
@@ -30,7 +54,13 @@ const Medicines = ({ title, onChange }) => {
         <div className="medicines__list">
           {[...meds].map((med: string) => {
             return (
-              <span className="medicine__display" key={med}>
+              <span
+                className="medicine__display"
+                key={med}
+                data-medicine={med}
+                onClick={(e) => handleChange(e)}
+                onContextMenu={(e) => handleDelete(e)}
+              >
                 {med}
               </span>
             );

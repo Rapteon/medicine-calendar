@@ -1,0 +1,544 @@
+/*
+ * Screen-only device theme: brushed steel, frosted glass, matte ABS plastic.
+ * Everything is wrapped in @media screen so print output is unaffected.
+ */
+
+@media screen {
+  :root {
+    color-scheme: light;
+    --ink: #23272c;
+    --ink-dim: #5a626b;
+    --accent: #b97a1e;
+    --steel-1: #d3d8de;
+    --steel-2: #a9b1ba;
+    --steel-line: #8d96a0;
+    --chassis-1: #eceff1;
+    --chassis-2: #d4d9dd;
+    --glass: rgba(255, 255, 255, 0.55);
+    --glass-strong: rgba(255, 255, 255, 0.72);
+    --panel-edge: rgba(255, 255, 255, 0.75);
+    --panel-border: #9aa3ab;
+    --well: #c9ced3;
+    --well-inner: #b7bec5;
+    --btn-1: #f2f4f5;
+    --btn-2: #c3c9ce;
+    --btn-ink: #2b3036;
+    --head-1: #e6eaed;
+    --head-2: #b9c1c8;
+    --row-line: #b4bcc2;
+    --today: rgba(231, 154, 46, 0.16);
+    --led: #3f9e4d;
+    --danger: #b3261e;
+    --focus: #2f6fb2;
+    --shadow-drop:
+      0 10px 24px rgba(31, 38, 44, 0.25), 0 2px 6px rgba(31, 38, 44, 0.18);
+    --shadow-panel:
+      inset 0 1px 0 var(--panel-edge), inset 0 -2px 4px rgba(0, 0, 0, 0.12),
+      0 6px 14px rgba(31, 38, 44, 0.2);
+    --shadow-well:
+      inset 0 2px 4px rgba(20, 26, 32, 0.35), inset 0 -1px 0 rgba(255, 255, 255, 0.55);
+    --shadow-button:
+      inset 0 1px 0 rgba(255, 255, 255, 0.65), inset 0 -2px 3px rgba(0, 0, 0, 0.18),
+      0 2px 4px rgba(0, 0, 0, 0.22);
+  }
+
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --ink: #e8ebee;
+    --ink-dim: #a3adb6;
+    --accent: #f0a840;
+    --steel-1: #565d64;
+    --steel-2: #33383d;
+    --steel-line: #17191c;
+    --chassis-1: #3a3e43;
+    --chassis-2: #26292d;
+    --glass: rgba(255, 255, 255, 0.07);
+    --glass-strong: rgba(255, 255, 255, 0.1);
+    --panel-edge: rgba(255, 255, 255, 0.14);
+    --panel-border: #14161a;
+    --well: #1d2023;
+    --well-inner: #101214;
+    --btn-1: #4a5056;
+    --btn-2: #2c3034;
+    --btn-ink: #eef1f3;
+    --head-1: #4b5157;
+    --head-2: #30343a;
+    --row-line: #454b52;
+    --today: rgba(240, 168, 64, 0.18);
+    --led: #63d77a;
+    --danger: #ff7a6b;
+    --focus: #7db8f0;
+    --shadow-drop:
+      0 12px 28px rgba(0, 0, 0, 0.5), 0 2px 6px rgba(0, 0, 0, 0.4);
+    --shadow-panel:
+      inset 0 1px 0 var(--panel-edge), inset 0 -2px 4px rgba(0, 0, 0, 0.3),
+      0 6px 14px rgba(0, 0, 0, 0.35);
+    --shadow-well:
+      inset 0 2px 5px rgba(0, 0, 0, 0.65), inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+    --shadow-button:
+      inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 -2px 3px rgba(0, 0, 0, 0.35),
+      0 2px 4px rgba(0, 0, 0, 0.35);
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  body,
+  p,
+  h1,
+  h2,
+  h3,
+  span,
+  label,
+  legend,
+  li,
+  td,
+  th,
+  button,
+  input,
+  select {
+    color: var(--ink);
+  }
+
+  /* Brushed steel backdrop */
+  #root {
+    width: min(97vw, 1120px);
+    max-width: none;
+    margin: 0 auto;
+    padding: 14px 14px 22px;
+    min-height: 100vh;
+    background:
+      repeating-linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.03) 0 1px,
+        transparent 1px 3px
+      ),
+      linear-gradient(160deg, var(--steel-1), var(--steel-2) 55%, var(--steel-1));
+  }
+
+  /* ABS plastic chassis */
+  .device {
+    position: relative;
+    border-radius: 18px;
+    padding: 18px 18px 22px;
+    background: linear-gradient(165deg, var(--chassis-1), var(--chassis-2));
+    border: 1px solid var(--panel-border);
+    box-shadow:
+      inset 0 1px 0 var(--panel-edge),
+      inset 0 -2px 4px rgba(0, 0, 0, 0.18),
+      var(--shadow-drop);
+  }
+
+  .device-screw {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle at 35% 30%,
+      #f4f6f7,
+      #9aa3ab 45%,
+      #6d757d 75%,
+      #454b51
+    );
+    box-shadow:
+      inset 0 1px 2px rgba(255, 255, 255, 0.8),
+      inset 0 -1px 2px rgba(0, 0, 0, 0.45),
+      0 1px 2px rgba(0, 0, 0, 0.35);
+    pointer-events: none;
+  }
+
+  .device-screw::after {
+    content: "";
+    position: absolute;
+    left: 2px;
+    right: 2px;
+    top: 50%;
+    height: 2px;
+    margin-top: -1px;
+    border-radius: 1px;
+    background: rgba(30, 36, 42, 0.55);
+    transform: rotate(var(--slot-rot, 38deg));
+  }
+
+  .device-screw--tl {
+    top: 10px;
+    left: 10px;
+    --slot-rot: 38deg;
+  }
+
+  .device-screw--tr {
+    top: 10px;
+    right: 10px;
+    --slot-rot: 112deg;
+  }
+
+  .device-screw--bl {
+    bottom: 10px;
+    left: 10px;
+    --slot-rot: 71deg;
+  }
+
+  .device-screw--br {
+    right: 10px;
+    bottom: 10px;
+    --slot-rot: 154deg;
+  }
+
+  /* Steel header rail */
+  .header__container {
+    padding: 10px 16px 12px;
+    margin-bottom: 14px;
+    border-radius: 12px;
+    background: linear-gradient(180deg, var(--head-1), var(--head-2));
+    border: 1px solid var(--panel-border);
+    box-shadow:
+      inset 0 1px 0 var(--panel-edge),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.15),
+      0 3px 8px rgba(0, 0, 0, 0.18);
+  }
+
+  #header h1 {
+    margin: 0;
+    font-size: 1.55rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-shadow: 0 1px 0 var(--panel-edge);
+  }
+
+  /* Chunky ABS buttons that physically depress */
+  button {
+    border: 1px solid var(--panel-border);
+    border-radius: 9px;
+    padding: 0.42em 0.9em;
+    cursor: pointer;
+    color: var(--btn-ink);
+    background: linear-gradient(180deg, var(--btn-1), var(--btn-2));
+    box-shadow: var(--shadow-button);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    transition:
+      transform 0.06s ease,
+      box-shadow 0.06s ease;
+  }
+
+  button:hover {
+    filter: brightness(1.045);
+  }
+
+  button:active {
+    transform: translateY(1px);
+    box-shadow:
+      inset 0 2px 4px rgba(0, 0, 0, 0.22),
+      0 1px 2px rgba(0, 0, 0, 0.2);
+  }
+
+  button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  /* Indicator LED dots on the header rocker switches */
+  .theme-toggle,
+  .print-button {
+    position: relative;
+    padding-left: 2em;
+  }
+
+  .theme-toggle::before,
+  .print-button::before {
+    content: "";
+    position: absolute;
+    left: 0.75em;
+    top: 50%;
+    width: 0.5em;
+    height: 0.5em;
+    margin-top: -0.25em;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow:
+      0 0 6px var(--accent),
+      inset 0 -1px 1px rgba(0, 0, 0, 0.3);
+  }
+
+  .theme-toggle::before {
+    background: var(--ink-dim);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.4);
+  }
+
+  .theme-toggle[aria-pressed="true"]::before {
+    background: var(--led);
+    box-shadow:
+      0 0 6px var(--led),
+      inset 0 -1px 1px rgba(0, 0, 0, 0.3);
+  }
+
+  .print-button:disabled::before {
+    background: var(--ink-dim);
+    box-shadow: none;
+  }
+
+  /* Primary action strip after configuration, before the calendar */
+  .print-action {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 12px 16px;
+    margin-bottom: 14px;
+    border-radius: 12px;
+    background: linear-gradient(180deg, var(--head-1), var(--head-2));
+    border: 1px solid var(--panel-border);
+    box-shadow: var(--shadow-panel);
+  }
+
+  .print-action__hint {
+    margin: 0;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+
+  .print-button--primary {
+    padding: 0.65em 1.5em 0.65em 2.3em;
+    font-size: 1.05rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #201503;
+    background: var(--accent);
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--accent) 72%, white),
+      var(--accent)
+    );
+    border-color: rgba(0, 0, 0, 0.35);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.55),
+      inset 0 -2px 3px rgba(0, 0, 0, 0.25),
+      0 3px 8px rgba(0, 0, 0, 0.25),
+      0 0 14px color-mix(in srgb, var(--accent) 45%, transparent);
+  }
+
+  .print-button--primary::before {
+    left: 1.1em;
+    background: rgba(32, 21, 3, 0.85);
+    box-shadow:
+      0 0 6px rgba(255, 255, 255, 0.55),
+      inset 0 -1px 1px rgba(255, 255, 255, 0.35);
+  }
+
+  /* Frosted glass panels */
+  .medicine-form,
+  #picker-display,
+  .calendar__empty {
+    background: var(--glass);
+    -webkit-backdrop-filter: blur(8px) saturate(1.1);
+    backdrop-filter: blur(8px) saturate(1.1);
+    border: 1px solid var(--panel-border);
+    border-radius: 14px;
+    padding: 12px 14px 14px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow-panel);
+  }
+
+  .calendar__empty {
+    padding: 18px;
+    text-align: center;
+    color: var(--ink-dim);
+  }
+
+  .medicine-form > p,
+  #picker-display > p {
+    margin: 0 0 10px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-dim);
+    text-shadow: 0 1px 0 var(--panel-edge);
+  }
+
+  fieldset {
+    border: 0;
+    margin: 0;
+    padding: 0;
+  }
+
+  legend {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-dim);
+    padding: 0;
+    margin-bottom: 4px;
+  }
+
+  label {
+    margin-right: 0.6em;
+  }
+
+  /* Recessed input wells */
+  input[type="text"],
+  input[type="number"],
+  select {
+    background: linear-gradient(180deg, var(--well-inner), var(--well));
+    color: var(--ink);
+    border: 1px solid var(--panel-border);
+    border-radius: 8px;
+    padding: 0.45em 0.6em;
+    box-shadow: var(--shadow-well);
+    font: inherit;
+  }
+
+  input[type="checkbox"] {
+    width: 1.05em;
+    height: 1.05em;
+    accent-color: var(--accent);
+    vertical-align: -2px;
+  }
+
+  .medicine-form__error {
+    color: var(--danger);
+    font-weight: 600;
+  }
+
+  .medicines__group-title {
+    color: var(--ink-dim);
+    border-bottom: 1px solid var(--row-line);
+    padding-bottom: 4px;
+  }
+
+  .medicine__item {
+    padding: 0.4rem 0.5rem;
+    border-radius: 10px;
+    background: var(--glass);
+    border: 1px solid var(--row-line);
+    box-shadow: inset 0 1px 0 var(--panel-edge);
+  }
+
+  .medicine__item button {
+    padding: 0.3em 0.7em;
+    font-size: 0.9em;
+  }
+
+  .medicine__meals {
+    color: var(--ink-dim);
+  }
+
+  .medicine__display:hover {
+    background-color: transparent;
+  }
+
+  /* Calendar as a steel-rimmed glass plate */
+  .calendar {
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--glass-strong);
+    border: 1px solid var(--panel-border);
+    box-shadow: var(--shadow-panel);
+    -webkit-backdrop-filter: blur(8px) saturate(1.1);
+    backdrop-filter: blur(8px) saturate(1.1);
+  }
+
+  .calendar th,
+  .calendar td {
+    border-color: var(--row-line);
+    color: var(--ink);
+  }
+
+  .calendar thead th {
+    background: linear-gradient(180deg, var(--head-1), var(--head-2));
+    border-bottom: 2px solid var(--steel-line);
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .calendar__heading {
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-shadow: 0 1px 0 var(--panel-edge);
+  }
+
+  .calendar__row--today > td {
+    background-color: var(--today);
+  }
+
+  .calendar__date--today {
+    background-color: var(--today);
+    box-shadow: inset 3px 0 0 var(--accent);
+  }
+
+  .calendar__empty-meal {
+    color: var(--ink-dim);
+  }
+
+  /* Medicine entries as small tactile keys */
+  .meal-entry {
+    border: 1px solid transparent;
+    background: transparent;
+    box-shadow: none;
+    color: var(--ink);
+    font-weight: 400;
+    border-radius: 8px;
+    padding: 0.3rem 0.45rem;
+  }
+
+  .meal-entry:hover {
+    background: linear-gradient(180deg, var(--btn-1), var(--btn-2));
+    border-color: var(--panel-border);
+    box-shadow: var(--shadow-button);
+    filter: none;
+  }
+
+  .meal-entry:active {
+    transform: translateY(1px);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.22);
+  }
+
+  .meal-entry__name {
+    font-weight: 600;
+  }
+
+  .meal-entry__timing {
+    color: var(--ink-dim);
+  }
+
+  .meal-entry--ticked .meal-entry__check {
+    color: var(--led);
+  }
+}
+
+@media screen and (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+
+@media screen and (max-width: 640px) {
+  #root {
+    padding: 8px 8px 14px;
+  }
+
+  .device {
+    padding: 12px 12px 16px;
+  }
+
+  #header h1 {
+    font-size: 1.15rem;
+    letter-spacing: 0.1em;
+  }
+}

@@ -1,19 +1,22 @@
+type Theme = "light" | "dark";
+
 type HeaderProps = {
-  onPrintAction: () => void;
-  canPrint: boolean;
+  theme: Theme;
+  onToggleTheme: () => void;
 };
 
-const Header = ({ onPrintAction, canPrint }: HeaderProps) => {
+const Header = ({ theme, onToggleTheme }: HeaderProps) => {
   return (
     <header id="header" className="header__container">
       <h1>Medicine Calendar</h1>
       <button
         type="button"
-        onClick={() => onPrintAction()}
-        disabled={!canPrint}
-        title={canPrint ? undefined : "Add at least one medicine first"}
+        className="theme-toggle"
+        aria-pressed={theme === "dark"}
+        aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+        onClick={onToggleTheme}
       >
-        Print
+        {theme === "dark" ? "Light" : "Dark"}
       </button>
     </header>
   );

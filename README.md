@@ -28,6 +28,9 @@ each meal (in intake order, with the before/with/after timing shown).
    on a single A4 landscape sheet — printed in its own medicine-by-day tick
    grid layout (rather than the screen layout) so it stays readable.
 
+Use the Dark/Light switch in the header to toggle between themes; the choice
+is remembered, and printing always uses a clean black-on-white layout.
+
 Medicines, tick marks, and the selected month are stored in your browser's
 `localStorage`, so they are still there when you come back. Nothing leaves
 your device. Clearing site data resets everything.

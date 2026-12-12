@@ -9,7 +9,8 @@
   #header,
   #medicine-displays,
   #picker-display,
-  .screen-only {
+  .screen-only,
+  .device-screw {
     display: none !important;
   }
 

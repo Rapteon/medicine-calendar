@@ -1,34 +1,46 @@
-# React + TypeScript + Vite
+# Medicine Calendar
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A small React app that generates a printable monthly calendar for tracking
+medicines. Add each medicine once — when it's taken relative to food and at
+which meals (breakfast, lunch, dinner) — pick a month, and the app produces
+a grid with one row per day and a column per meal, listing what to take at
+each meal (in intake order, with the before/with/after timing shown).
 
-Currently, two official plugins are available:
+## Using it
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. Add medicines in the single Medicines form: give the name, pick its
+   timing (before/with/after food; for before/after, how long — immediately,
+   15/30/45/60/90/120 minutes, or a custom number of minutes, e.g. "30 min
+   before food"), and tick the meals at which it is taken. Medicines are
+   listed grouped by timing. In the calendar, each meal cell lists what to
+   take at that meal in intake order; meals a medicine isn't taken at simply
+   don't list it.
+2. Use **Edit** on a medicine to rename it, change its timing, or change its
+   meals — it then moves to the matching group in the list. **Delete**
+   removes it (along with its tick marks).
+3. Pick the year and month with the dropdowns, or step with the
+   Previous / Current / Next month buttons.
+4. Click a medicine in the calendar to tick it off as taken (click again to
+   untick). Today is highlighted.
+5. Click **Print** to print the calendar. Only the calendar is printed —
+   the controls are hidden, the month title and medicine schedule appear at
+   the top, column headings repeat on every page, and the whole month fits
+   on a single A4 landscape sheet — printed in its own medicine-by-day tick
+   grid layout (rather than the screen layout) so it stays readable.
 
-## React Compiler
+Medicines, tick marks, and the selected month are stored in your browser's
+`localStorage`, so they are still there when you come back. Nothing leaves
+your device. Clearing site data resets everything.
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+## Developing
 
-Note: This will impact Vite dev & build performances.
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```sh
+npm install
+npm run dev     # start the dev server
+npm run build   # typecheck and build for production
+npm run preview # preview the production build
+npm run lint    # lint with oxlint
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Screen styling lives in the component CSS files imported by `src/index.css`;
+print-specific rules are kept separate in `src/print.css`.

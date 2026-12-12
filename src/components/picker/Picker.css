@@ -1,0 +1,10 @@
+#picker-display fieldset {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  align-items: end;
+}
+
+.picker-nav {
+  margin-top: 0.5rem;
+}

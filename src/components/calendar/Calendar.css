@@ -6,3 +6,69 @@
 .cell-border-bottom {
   border-bottom: 1px solid lightgray;
 }
+
+.calendar {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.calendar th,
+.calendar td {
+  border: 1px solid lightgray;
+  padding: 0.25rem 0.5rem;
+  text-align: left;
+}
+
+.calendar__date--today {
+  background-color: lightgoldenrodyellow;
+}
+
+.calendar__row--today > td {
+  background-color: #fffbe6;
+}
+
+.calendar__meal-cell {
+  vertical-align: top;
+}
+
+.calendar__empty-meal {
+  color: #999;
+}
+
+.meal-entry-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.meal-entry {
+  display: block;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  padding: 0.125rem 0.25rem;
+  text-align: left;
+  font-size: inherit;
+  line-height: 1.35;
+}
+
+.meal-entry:hover {
+  background-color: #eef6ee;
+}
+
+.meal-entry__check {
+  display: inline-block;
+  min-width: 1.1em;
+}
+
+.meal-entry__timing {
+  font-size: 0.8em;
+  color: #555;
+  white-space: nowrap;
+}
+
+.meal-entry--ticked .meal-entry__name {
+  text-decoration: line-through;
+  opacity: 0.65;
+}

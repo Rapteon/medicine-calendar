@@ -3,14 +3,43 @@
 }
 .medicines__list {
   display: flex;
-  flex-direction: row;
+  flex-direction: column;
   flex-wrap: wrap;
+  list-style: none;
+  padding-left: 0;
+}
+
+.medicine__item {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 0.25rem 0;
 }
 
 .medicine__display {
   margin: 0 1em;
 }
 
+.medicine__item .medicine__display {
+  margin: 0;
+}
+
+.medicine__meals {
+  color: #555;
+  font-size: 0.875rem;
+}
+
 .medicine__display:hover {
     background-color: lightgoldenrodyellow;
+}
+
+.medicine-form__error {
+  color: #b00020;
+}
+
+.medicines__group-title {
+  font-size: 1rem;
+  font-weight: 400;
+  margin: 0.75em 0 0.25em;
 }

@@ -7,5 +7,6 @@
 @import url("./components/header/Header.css") layer(components);
 @import url("./components/calendar/Calendar.css") layer(components);
 @import url("./components/medicines/Medicines.css") layer(components);
+@import url("./components/picker/Picker.css") layer(components);
 
 @import url("./print.css") layer(overrides);
